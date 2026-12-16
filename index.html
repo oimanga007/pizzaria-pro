@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Blue Pizza — escolha sua pizza favorita.">
+  <title>Blue Pizza</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <h1>🍕Blue<span>Pizza</span></h1>
+
+    <nav>
+      <ul>
+        <li><a href="#">Início</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#cardapio">Sobre nós</a></li>
+      </ul>
+    </nav>
+
+    <button id="abrir-carrinho">
+      Meu pedido <span id="quantidade-geral">0</span>
+    </button>
+  </header>
+
+  <!-- CARDÁPIO -->
+  <main>
+    <section id="cardapio">
+      <p class="NOSSO">NOSSO CARDÁPIO</p>
+
+      <h2 class="h2_NOSSO">
+        Escolha sua <span>favorita.</span>
+      </h2>
+
+      <p class="SABORES">
+        Sabores preparados para transformar seu momento.
+      </p>
+
+      <p class="lupa">⌕</p>
+
+      <input
+        class="pesquisa"
+        id="pesquisa"
+        type="text"
+        placeholder="Pesquisar pizza..."
+      >
+
+      <div class="classes">
+        <button class="todos ativo" data-categoria="todas">Todas</button>
+        <button data-categoria="veganas">Pizzas veganas</button>
+        <button data-categoria="doces">Pizzas doces</button>
+        <button data-categoria="salgadas">Pizzas salgadas</button>
+      </div>
+
+      <div class="pai_do_pai_card">
+
+        <div class="pizza_card" data-categoria="salgadas">
+          <div class="FotoDaPizza">
+            <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=800" alt="Pizza de pepperoni">
+          </div>
+          <div class="pai_description">
+            <p class="nome">Pepperoni Supreme</p>
+            <p class="descricao">Mussarela, pepperoni e orégano.</p>
+            <div class="valor_pai">
+              <p class="valor">R$46,90</p>
+              <button class="adicionar" data-id="pepperoni">+ Adicionar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pizza_card" data-categoria="salgadas">
+          <div class="FotoDaPizza">
+            <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=800" alt="Pizza de calabresa">
+          </div>
+          <div class="pai_description">
+            <p class="nome">Calabresa Especial</p>
+            <p class="descricao">Mussarela, calabresa e cebola.</p>
+            <div class="valor_pai">
+              <p class="valor">R$39,90</p>
+              <button class="adicionar" data-id="calabresa">+ Adicionar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pizza_card" data-categoria="doces">
+          <div class="FotoDaPizza">
+            <img src="https://images.unsplash.com/photo-1546941222-e66ab3973daf?w=800" alt="Pizza de chocolate">
+          </div>
+          <div class="pai_description">
+            <p class="nome">Chocolate Supreme</p>
+            <p class="descricao">Chocolate cremoso e cobertura especial.</p>
+            <div class="valor_pai">
+              <p class="valor">R$46,90</p>
+              <button class="adicionar" data-id="chocolate">+ Adicionar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pizza_card" data-categoria="doces">
+          <div class="FotoDaPizza">
+            <img src="https://images.unsplash.com/photo-1565546351602-100c37e08e0e?w=800" alt="Pizza de banana com canela">
+          </div>
+          <div class="pai_description">
+            <p class="nome">Banana com Canela</p>
+            <p class="descricao">Banana, açúcar e canela.</p>
+            <div class="valor_pai">
+              <p class="valor">R$38,90</p>
+              <button class="adicionar" data-id="banana">+ Adicionar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pizza_card" data-categoria="veganas">
+          <div class="FotoDaPizza">
+            <img src="https://images.unsplash.com/photo-1551978129-b73f45d132eb?w=800" alt="Pizza vegana de legumes">
+          </div>
+          <div class="pai_description">
+            <p class="nome">Vegana de Legumes</p>
+            <p class="descricao">Abobrinha, berinjela e tomate.</p>
+            <div class="valor_pai">
+              <p class="valor">R$44,90</p>
+              <button class="adicionar" data-id="legumes">+ Adicionar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pizza_card" data-categoria="veganas">
+          <div class="FotoDaPizza">
+            <img src="https://images.unsplash.com/photo-1606674727310-6d55b6960d8f?w=800" alt="Pizza vegana de rúcula">
+          </div>
+          <div class="pai_description">
+            <p class="nome">Vegana de Rúcula</p>
+            <p class="descricao">Rúcula, tomate-cereja e azeitonas.</p>
+            <div class="valor_pai">
+              <p class="valor">R$45,90</p>
+              <button class="adicionar" data-id="rucula">+ Adicionar</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FUNDO DO CARRINHO -->
+  <div class="fundo" id="fundo-carrinho" hidden>
+    <div class="Carrinho">
+      <div class="apresen">
+        <p class="p1_ca">SEU PEDIDO</p>
+        <h2>Meu carrinho</h2>
+
+        <p class="p2_ca">
+          <span id="quantidade-carrinho">0</span> produtos
+        </p>
+
+        <button id="fechar-carrinho">
+          <p>×</p>
+        </button>
+      </div>
+
+      <div class="pizzas_carrinho" id="lista-carrinho"></div>
+
+      <h2 class="h2_finalizar">
+        Total: <span id="total-carrinho">R$ 0,00</span>
+      </h2>
+
+      <button class="finalizar" id="botao-finalizar">
+        Finalizar compra
+      </button>
+    </div>
+  </div>
+
+  <!-- FINALIZAÇÃO DEMONSTRATIVA -->
+  <div class="fundo2" id="fundo-finalizacao" hidden>
+    <div class="aba_finalizacao">
+
+      <div class="cabecalho_finalizacao">
+        <div>
+          <p>QUASE LÁ</p>
+          <h2>Finalizar pedido</h2>
+          <span>Preencha seus dados para continuar.</span>
+        </div>
+
+        <button type="button" id="fechar-finalizacao">×</button>
+      </div>
+
+      <form class="formulario_finalizacao" id="formulario-pedido">
+
+        <div class="campo_finalizacao">
+          <label>Nome completo</label>
+          <input type="text" placeholder="Digite seu nome completo..." required>
+        </div>
+
+        <div class="campo_finalizacao">
+          <label>Telefone</label>
+          <input type="tel" id="telefone" placeholder="(00) 00000-0000" maxlength="15" required>
+        </div>
+
+        <div class="campo_finalizacao">
+          <label>Endereço</label>
+          <input type="text" placeholder="Rua, avenida, número..." required>
+        </div>
+
+        <div class="campo_finalizacao">
+          <label>Bairro</label>
+          <input type="text" placeholder="Digite seu bairro..." required>
+        </div>
+
+        <div class="campo_finalizacao">
+          <label>Complemento <span>(opcional)</span></label>
+          <input type="text" placeholder="Apartamento, referência...">
+        </div>
+
+        <div class="campo_finalizacao">
+          <label>Forma de pagamento</label>
+          <select required>
+            <option value="" disabled selected>Selecione uma opção</option>
+            <option value="pix">Pix</option>
+            <option value="dinheiro">Dinheiro</option>
+            <option value="cartao">Cartão na entrega</option>
+          </select>
+        </div>
+
+        <div class="total_finalizacao">
+          <p>Total do pedido</p>
+          <span id="total-finalizacao">R$ 0,00</span>
+        </div>
+
+        <button type="submit" class="confirmar_pedido">
+          Confirmar pedido <span>→</span>
+        </button>
+
+        <p class="aviso_finalizacao">
+          Esta versão é demonstrativa. Nenhum pedido será enviado ou pagamento cobrado.
+        </p>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIRMAÇÃO -->
+  <div class="fundo2" id="fundo-confirmacao" hidden>
+    <div class="pedido_pronto">
+      <h2>Pedido confirmado!</h2>
+      <p>Esta foi uma demonstração. Seus dados não foram enviados.</p>
+      <button id="fechar-confirmacao">Fechar</button>
+    </div>
+  </div>
+
+</body>
+</html>
